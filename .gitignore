@@ -1,0 +1,5 @@
+data/raw/
+*.csv.zip
+__pycache__/
+.env
+CONTEXTO_SESION.md
