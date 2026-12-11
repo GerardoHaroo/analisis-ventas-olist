@@ -15,6 +15,8 @@ La primera vez, PostgreSQL ejecuta en orden los scripts de `sql/staging/`:
 1. `01_esquema_raw.sql`: crea el esquema `raw` y una tabla por CSV.
 2. `02_carga_raw.sql`: carga cada CSV con `COPY` desde `data/raw/` (montado de solo lectura).
 
+El mismo arranque ejecuta también `03_limpieza.sql` (ver `docs/04_calidad.md`).
+
 ## Recrear la base desde cero
 ```powershell
 docker compose down -v; docker compose up -d --wait
