@@ -17,7 +17,7 @@ Análisis con enfoque de **pagos/fintech** sobre el marketplace Olist (Brasil, ~
 
 ## KPIs y definiciones
 - **Transacción**: fila de `order_payments` (para volumen de pagos) y pedido (para conteo de pedidos); se documenta cuál se usa en cada gráfico.
-- **TPV**: suma de `payment_value` de pedidos no cancelados.
+- **TPV**: suma de `payment_value` de pedidos no fallidos (se excluyen `canceled` y `unavailable`).
 - **Monto promedio (ticket)**: TPV / transacciones.
 - **Tasa de cancelación** por comercio: pedidos `canceled`/`unavailable` ÷ pedidos totales (proxy de rechazo).
 - **Hora pico**: hora local de `order_purchase_timestamp` con más transacciones (zona horaria de Brasil; se documenta el supuesto).
