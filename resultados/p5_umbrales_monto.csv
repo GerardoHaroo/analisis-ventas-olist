@@ -1,0 +1,5 @@
+payment_type,q1,q3,iqr,threshold,payments,outliers,outliers_pct,outliers_amount,outliers_amount_pct,outliers_failed_pct,others_failed_pct
+credit_card,62.21,181.21,119.00,538.21,76795,3105,4.04,3003516.01,23.95,2.16,1.12
+boleto,55.52,160.76,105.24,476.48,19784,718,3.63,664536.43,23.16,1.95,1.21
+voucher,18.06,80.00,61.94,265.82,5769,142,2.46,78168.74,20.60,14.08,2.52
+debit_card,51.10,154.32,103.22,463.98,1529,45,2.94,51875.92,23.80,4.44,0.74

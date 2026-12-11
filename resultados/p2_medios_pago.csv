@@ -1,0 +1,5 @@
+payment_type,transactions,transactions_pct,tpv,tpv_pct,avg_ticket,avg_installments,installments_gt1_pct
+credit_card,75905,74.01,12350042.56,78.47,162.70,3.51,66.87
+boleto,19539,19.05,2826802.30,17.96,144.67,1.00,0.00
+voucher,5607,5.47,349874.40,2.22,62.40,1.00,0.00
+debit_card,1516,1.48,212417.75,1.35,140.12,1.00,0.00
