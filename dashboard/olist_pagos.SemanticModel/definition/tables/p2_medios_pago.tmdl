@@ -1,0 +1,66 @@
+table p2_medios_pago
+	lineageTag: a733da35-f569-4453-85f0-b100948fc45b
+
+	column payment_type
+		dataType: string
+		lineageTag: 797815ad-c062-48ec-9e0e-8d024b287b26
+		summarizeBy: none
+		sourceColumn: payment_type
+
+	column transactions
+		dataType: int64
+		formatString: #,0
+		lineageTag: f48c110c-6cae-4dfe-bf79-9350decd8bb5
+		summarizeBy: sum
+		sourceColumn: transactions
+
+	column transactions_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: b98a28be-6c65-450c-b3d3-4f0884315bf8
+		summarizeBy: none
+		sourceColumn: transactions_pct
+
+	column tpv
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 6ac92b89-7bb7-4cd4-bb94-2966b5b6f768
+		summarizeBy: sum
+		sourceColumn: tpv
+
+	column tpv_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: bc86a12e-7964-4c3c-9116-d32d7d988e9f
+		summarizeBy: none
+		sourceColumn: tpv_pct
+
+	column avg_ticket
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: db0968bf-159b-4e76-a2d9-b3f2933b42bb
+		summarizeBy: sum
+		sourceColumn: avg_ticket
+
+	column avg_installments
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cbecd3db-a255-405b-90a3-e6fa7244265c
+		summarizeBy: sum
+		sourceColumn: avg_installments
+
+	column installments_gt1_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 7dfd8bbf-cba4-4924-9590-25c55fec97ed
+		summarizeBy: none
+		sourceColumn: installments_gt1_pct
+
+	partition p2_medios_pago = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p2_medios_pago.csv", {{"payment_type", type text}, {"transactions", Int64.Type}, {"transactions_pct", type number}, {"tpv", Currency.Type}, {"tpv_pct", type number}, {"avg_ticket", Currency.Type}, {"avg_installments", type number}, {"installments_gt1_pct", type number}})
+				in
+				    Origen
+

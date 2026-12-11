@@ -1,0 +1,94 @@
+table p5_umbrales_monto
+	lineageTag: 17a90c87-f1a8-4afa-a064-60be23414b96
+
+	column payment_type
+		dataType: string
+		lineageTag: 1d3c482d-f912-44b8-b1bc-f478ab4d59d6
+		summarizeBy: none
+		sourceColumn: payment_type
+
+	column q1
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 557d9987-b282-4ae2-9b4b-af895460c88e
+		summarizeBy: sum
+		sourceColumn: q1
+
+	column q3
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 77d558e8-a942-4274-ad01-8063e0418281
+		summarizeBy: sum
+		sourceColumn: q3
+
+	column iqr
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 10eada23-0e82-4fb1-ad8d-c31f3e59da9a
+		summarizeBy: sum
+		sourceColumn: iqr
+
+	column threshold
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 5087d9ae-4721-4923-ae95-6088832a42da
+		summarizeBy: sum
+		sourceColumn: threshold
+
+	column payments
+		dataType: int64
+		formatString: #,0
+		lineageTag: a5ef2aa5-5b6c-4a1d-9be8-f36cb66fae95
+		summarizeBy: sum
+		sourceColumn: payments
+
+	column outliers
+		dataType: int64
+		formatString: #,0
+		lineageTag: f8342570-f195-4260-9d4d-0ff741345b1a
+		summarizeBy: sum
+		sourceColumn: outliers
+
+	column outliers_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: a7bafc31-8b05-40f6-a645-9d68633a363a
+		summarizeBy: none
+		sourceColumn: outliers_pct
+
+	column outliers_amount
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 945f37a9-fea1-49be-8ea9-2be9524da27d
+		summarizeBy: sum
+		sourceColumn: outliers_amount
+
+	column outliers_amount_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 625dc756-9849-4995-aa7b-de401501eac0
+		summarizeBy: none
+		sourceColumn: outliers_amount_pct
+
+	column outliers_failed_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 47ddac0e-e131-4987-9822-2909f0330687
+		summarizeBy: none
+		sourceColumn: outliers_failed_pct
+
+	column others_failed_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 8fe91665-57d3-484d-84a1-a52bf4d1b0ba
+		summarizeBy: none
+		sourceColumn: others_failed_pct
+
+	partition p5_umbrales_monto = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p5_umbrales_monto.csv", {{"payment_type", type text}, {"q1", Currency.Type}, {"q3", Currency.Type}, {"iqr", Currency.Type}, {"threshold", Currency.Type}, {"payments", Int64.Type}, {"outliers", Int64.Type}, {"outliers_pct", type number}, {"outliers_amount", Currency.Type}, {"outliers_amount_pct", type number}, {"outliers_failed_pct", type number}, {"others_failed_pct", type number}})
+				in
+				    Origen
+

@@ -1,0 +1,70 @@
+table dim_mes
+	lineageTag: 73030b45-941c-48ad-b1b3-ad7a6c599d0e
+
+	column year_month
+		dataType: string
+		isHidden
+		lineageTag: 8ed2f8b8-b02e-4ddf-bf29-0dd8e3c88e93
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column in_regular_window
+		dataType: boolean
+		lineageTag: ed395e41-125f-486d-b571-567946f63d5b
+		summarizeBy: none
+		sourceColumn: in_regular_window
+
+	column Fecha
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: ebede2c2-3095-4b1f-8b3c-57f5a570dc55
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Año
+		dataType: int64
+		formatString: 0
+		lineageTag: 937cb40b-4d3c-45f9-afa7-bce7119423fa
+		summarizeBy: none
+		sourceColumn: Año
+
+	column 'Mes num'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 79fe763a-5fc4-48c2-9ff1-4b05b6d2edbc
+		summarizeBy: none
+		sourceColumn: Mes num
+
+	column Mes
+		dataType: string
+		lineageTag: 2084c5a0-c795-438a-b47c-e62f3e2c8e8e
+		summarizeBy: none
+		sourceColumn: Mes
+		sortByColumn: Indice
+
+	column Indice
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 05015ef2-8a37-4673-ad6e-a72bf71d76f3
+		summarizeBy: none
+		sourceColumn: Indice
+
+	partition dim_mes = m
+		mode: import
+		source =
+				let
+				    Origen = Table.SelectColumns(p1_tpv_mensual, {"year_month", "in_regular_window"}),
+				    ConFecha = Table.AddColumn(Origen, "Fecha", each Date.FromText([year_month] & "-01"), type date),
+				    ConAnio = Table.AddColumn(ConFecha, "Año", each Date.Year([Fecha]), Int64.Type),
+				    ConMes = Table.AddColumn(ConAnio, "Mes num", each Date.Month([Fecha]), Int64.Type),
+				    ConEtiqueta = Table.AddColumn(ConMes, "Mes", each Date.ToText([Fecha], "MMM yyyy", "es-MX"), type text),
+				    Ordenado = Table.Sort(ConEtiqueta, {{"Fecha", Order.Ascending}}),
+				    ConIndice = Table.AddIndexColumn(Ordenado, "Indice", 1, 1, Int64.Type)
+				in
+				    ConIndice
+

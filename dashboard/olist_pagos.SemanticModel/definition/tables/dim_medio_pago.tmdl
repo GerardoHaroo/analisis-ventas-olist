@@ -1,0 +1,35 @@
+table dim_medio_pago
+	lineageTag: 48b5a5d0-38eb-4c83-b8d9-5238a06d01c7
+
+	column payment_type
+		dataType: string
+		isHidden
+		lineageTag: f2bd3e6a-75b3-4c20-8ec9-e349ab47aa7b
+		summarizeBy: none
+		sourceColumn: payment_type
+
+	column 'Medio de pago'
+		dataType: string
+		lineageTag: 820defd7-bf96-4950-8b1b-ea3b3b596779
+		summarizeBy: none
+		sourceColumn: Medio de pago
+		sortByColumn: Orden
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fa098e4d-1047-49d7-80a1-9281d6800c67
+		summarizeBy: none
+		sourceColumn: Orden
+
+	partition dim_medio_pago = m
+		mode: import
+		source =
+				#table(type table [payment_type = text, #"Medio de pago" = text, Orden = Int64.Type], {
+				    {"credit_card", "Tarjeta de crédito", 1},
+				    {"boleto", "Boleto", 2},
+				    {"voucher", "Voucher", 3},
+				    {"debit_card", "Tarjeta de débito", 4}
+				})
+

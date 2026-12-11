@@ -3,3 +3,4 @@ data/raw/
 __pycache__/
 .env
 CONTEXTO_SESION.md
+GUIA_DASHBOARD.md

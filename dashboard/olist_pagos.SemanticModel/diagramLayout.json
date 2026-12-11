@@ -1,0 +1,230 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 2632.1055193929956,
+            "y": 422.13276414061556
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "4b7ebf64-f5d3-4586-9477-0e37b7f1bd8e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 188.45671895948431
+          },
+          "nodeIndex": "dim_dia",
+          "nodeLineageTag": "727caf6e-f927-4987-8ec8-74986730cd3b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1225.306907755893,
+            "y": 538.99137029783731
+          },
+          "nodeIndex": "dim_medio_pago",
+          "nodeLineageTag": "48b5a5d0-38eb-4c83-b8d9-5238a06d01c7",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.96328227794146,
+            "y": 134.03156584322619
+          },
+          "nodeIndex": "dim_mes",
+          "nodeLineageTag": "73030b45-941c-48ad-b1b3-ad7a6c599d0e",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 619.17765955236609,
+            "y": -50
+          },
+          "nodeIndex": "p1_tpv_mensual",
+          "nodeLineageTag": "23bad37c-b296-4d82-800b-f4fb380b0e59",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2916.1055193929956,
+            "y": 436.13276414061556
+          },
+          "nodeIndex": "p2_cuotas",
+          "nodeLineageTag": "54e9c69d-d9f9-41ee-b275-8616374c94ee",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1259.2162763884498,
+            "y": 822.26552828123135
+          },
+          "nodeIndex": "p2_medios_pago",
+          "nodeLineageTag": "a733da35-f569-4453-85f0-b100948fc45b",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1512.4306059665446,
+            "y": 296.60498250057253
+          },
+          "nodeIndex": "p2_medios_pago_mensual",
+          "nodeLineageTag": "5a3edfe4-abe8-4543-9bd0-b16a710254b4",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 904.84212420820131,
+            "y": 279.78959977960949
+          },
+          "nodeIndex": "p3_hora_dia",
+          "nodeLineageTag": "f8190635-7ee0-4913-8769-87acb5155bbd",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2398.1055193929956,
+            "y": 364.14020875081559
+          },
+          "nodeIndex": "p4_comercios",
+          "nodeLineageTag": "654661f4-71cf-40b9-9284-f568c3412955",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2113.924030571487,
+            "y": 422.98490671066145
+          },
+          "nodeIndex": "p4_estados",
+          "nodeLineageTag": "ca80f45d-fd93-4716-8c90-54ac38cfe50e",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3200.1055193929956,
+            "y": 424.13276414061556
+          },
+          "nodeIndex": "p4_resumen_concentracion",
+          "nodeLineageTag": "ff09ca77-5b73-4e99-854b-a8341cf7496c",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1829.7224693783019,
+            "y": 408.1253195304156
+          },
+          "nodeIndex": "p5_cancelacion_comercios",
+          "nodeLineageTag": "f3dbdcdd-a9ce-4055-9ddc-2ca0cbf93ee1",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1545.7224693783021,
+            "y": 687.89185142237943
+          },
+          "nodeIndex": "p5_montos_atipicos",
+          "nodeLineageTag": "b29b2784-d699-485e-9713-36d18cad4abe",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3484.1055193929956,
+            "y": 448.13276414061556
+          },
+          "nodeIndex": "p5_picos_diarios",
+          "nodeLineageTag": "3a350858-2d7c-4912-9e0d-1b3dd3ab6d9a",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 938.80081361501766,
+            "y": 605.4327216233313
+          },
+          "nodeIndex": "p5_umbrales_monto",
+          "nodeLineageTag": "17a90c87-f1a8-4afa-a064-60be23414b96",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

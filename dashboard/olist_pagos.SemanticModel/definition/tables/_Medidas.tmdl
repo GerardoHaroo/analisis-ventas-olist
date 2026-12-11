@@ -1,0 +1,315 @@
+table _Medidas
+	lineageTag: 4b7ebf64-f5d3-4586-9477-0e37b7f1bd8e
+
+	measure TPV = SUM(p1_tpv_mensual[tpv])
+		formatString: #,0
+		displayFolder: 1 Resumen
+		lineageTag: 0338c39d-22fa-46b6-8d70-e30c516112aa
+
+	measure Transacciones = SUM(p1_tpv_mensual[transactions])
+		formatString: #,0
+		displayFolder: 1 Resumen
+		lineageTag: 9992fc76-3aad-473b-9d88-0194fdec30e3
+
+	measure Pedidos = SUM(p1_tpv_mensual[orders])
+		formatString: #,0
+		displayFolder: 1 Resumen
+		lineageTag: e08d9664-fc0d-4049-a3d0-8ab1bcf5ada6
+
+	measure 'Pedidos válidos' = SUM(p1_tpv_mensual[valid_orders])
+		formatString: #,0
+		displayFolder: 1 Resumen
+		lineageTag: 35993a70-18ba-40bf-b3c2-7ff759cca9a1
+
+	measure 'Pedidos fallidos' = [Pedidos] - [Pedidos válidos]
+		formatString: #,0
+		displayFolder: 1 Resumen
+		lineageTag: c1d9e1e7-0286-45b8-97ca-f8831b0ffdbd
+
+	measure 'Ticket por transacción' = DIVIDE([TPV], [Transacciones])
+		formatString: #,0.00
+		displayFolder: 1 Resumen
+		lineageTag: 7012255f-9165-4dab-a457-c9b686ada324
+
+	measure 'Ticket por pedido' = DIVIDE([TPV], [Pedidos válidos])
+		formatString: #,0.00
+		displayFolder: 1 Resumen
+		lineageTag: 6111b46f-1737-4c9d-bdb4-4c05fd7258f9
+
+	measure 'Tasa de fallidos' = DIVIDE([Pedidos fallidos], [Pedidos])
+		formatString: 0.00%
+		displayFolder: 1 Resumen
+		lineageTag: 16ce4656-d739-47a6-875a-ad978166d85a
+
+	measure 'TPV mes anterior' =
+			VAR indice = MAX(dim_mes[Indice])
+			RETURN
+			    IF(
+			        HASONEVALUE(dim_mes[year_month]),
+			        CALCULATE([TPV], REMOVEFILTERS(dim_mes), dim_mes[Indice] = indice - 1)
+			    )
+		formatString: #,0
+		displayFolder: 1 Resumen
+		lineageTag: c830e39b-a44a-4a60-8724-49c2d1a61e6c
+
+	measure 'Crecimiento mensual TPV' =
+			-- Solo entre dos meses de la ventana regular (ene-2017 a ago-2018), igual que tpv_mom_pct
+			VAR indice = MAX(dim_mes[Indice])
+			VAR actualRegular = SELECTEDVALUE(dim_mes[in_regular_window])
+			VAR previoRegular =
+			    CALCULATE(SELECTEDVALUE(dim_mes[in_regular_window]), REMOVEFILTERS(dim_mes), dim_mes[Indice] = indice - 1)
+			RETURN
+			    IF(
+			        HASONEVALUE(dim_mes[year_month]) && actualRegular && previoRegular,
+			        DIVIDE([TPV] - [TPV mes anterior], [TPV mes anterior])
+			    )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1 Resumen
+		lineageTag: 4db1a5b8-b918-4963-ac39-dbee1a1f6b77
+
+	measure 'TPV ene-ago 2018' = CALCULATE([TPV], REMOVEFILTERS(dim_mes), dim_mes[Año] = 2018, dim_mes[Mes num] <= 8)
+		formatString: #,0
+		displayFolder: 1 Resumen
+		lineageTag: 19a35619-22bd-409b-8997-edf5cb4fc429
+
+	measure 'TPV ene-ago 2017' = CALCULATE([TPV], REMOVEFILTERS(dim_mes), dim_mes[Año] = 2017, dim_mes[Mes num] <= 8)
+		formatString: #,0
+		displayFolder: 1 Resumen
+		lineageTag: 336a80b7-c563-4cb0-a8cb-810e17e7f2e5
+
+	measure 'Crecimiento ene-ago 2018 vs 2017' = DIVIDE([TPV ene-ago 2018] - [TPV ene-ago 2017], [TPV ene-ago 2017])
+		formatString: +0%;-0%;0%
+		displayFolder: 1 Resumen
+		lineageTag: a1f702b2-a186-4d3c-bdbb-98a76f57bc39
+
+	measure 'TPV por medio' = SUM(p2_medios_pago[tpv])
+		formatString: #,0
+		displayFolder: 2 Medios de pago
+		lineageTag: 55d80c4c-a535-4094-b227-b42d759bd020
+
+	measure 'Transacciones por medio' = SUM(p2_medios_pago[transactions])
+		formatString: #,0
+		displayFolder: 2 Medios de pago
+		lineageTag: 60faf187-0975-4569-9f51-c101aa873566
+
+	measure '% TPV por medio' = DIVIDE([TPV por medio], CALCULATE([TPV por medio], REMOVEFILTERS(dim_medio_pago)))
+		formatString: 0.0%
+		displayFolder: 2 Medios de pago
+		lineageTag: 6ebb4df7-971a-4d2d-bae5-c108203ed79b
+
+	measure '% transacciones por medio' = DIVIDE([Transacciones por medio], CALCULATE([Transacciones por medio], REMOVEFILTERS(dim_medio_pago)))
+		formatString: 0.0%
+		displayFolder: 2 Medios de pago
+		lineageTag: 5a59f2fe-b273-4ac8-9fa0-afcafd1cd438
+
+	measure 'Ticket por medio' = DIVIDE([TPV por medio], [Transacciones por medio])
+		formatString: #,0.00
+		displayFolder: 2 Medios de pago
+		lineageTag: c906f970-720e-4119-9da8-6c5451ec06d2
+
+	measure 'TPV mensual por medio' = SUM(p2_medios_pago_mensual[tpv])
+		formatString: #,0
+		displayFolder: 2 Medios de pago
+		lineageTag: b7e72ea6-0872-49f3-bb64-0637499ccab7
+
+	measure '% TPV mensual por medio' = DIVIDE([TPV mensual por medio], CALCULATE([TPV mensual por medio], REMOVEFILTERS(dim_medio_pago)))
+		formatString: 0.0%
+		displayFolder: 2 Medios de pago
+		lineageTag: d084aa0d-3612-440f-af87-da0474b7bd74
+
+	measure 'Transacciones a cuotas' = SUM(p2_cuotas[transactions])
+		formatString: #,0
+		displayFolder: 2 Medios de pago
+		lineageTag: 16cb90b4-24b0-4eb3-ad4f-2903bb12ed6e
+
+	measure 'TPV a cuotas' = SUM(p2_cuotas[tpv])
+		formatString: #,0
+		displayFolder: 2 Medios de pago
+		lineageTag: 6ba29d4a-d4cb-45d2-9ec7-44f8b93ca5d8
+
+	measure 'Ticket por cuotas' = DIVIDE([TPV a cuotas], [Transacciones a cuotas])
+		formatString: #,0.00
+		displayFolder: 2 Medios de pago
+		lineageTag: bc351f2f-ad6e-4377-8b29-2969b560ce1a
+
+	measure '% pagos con más de una cuota' = DIVIDE(CALCULATE([Transacciones a cuotas], REMOVEFILTERS(p2_cuotas), p2_cuotas[group_order] > 1), CALCULATE([Transacciones a cuotas], REMOVEFILTERS(p2_cuotas)))
+		formatString: 0.0%
+		displayFolder: 2 Medios de pago
+		lineageTag: 0849d13d-0f0b-4a5c-a326-94ddeccc8a2a
+
+	measure '% TPV con más de una cuota' = DIVIDE(CALCULATE([TPV a cuotas], REMOVEFILTERS(p2_cuotas), p2_cuotas[group_order] > 1), CALCULATE([TPV a cuotas], REMOVEFILTERS(p2_cuotas)))
+		formatString: 0.0%
+		displayFolder: 2 Medios de pago
+		lineageTag: 767f1d29-bef6-4b5c-84be-1e9ddc866927
+
+	measure 'Ticket 10 cuotas vs 1' =
+			VAR diez = CALCULATE([Ticket por cuotas], REMOVEFILTERS(p2_cuotas), p2_cuotas[installments_group] = "10")
+			VAR una = CALCULATE([Ticket por cuotas], REMOVEFILTERS(p2_cuotas), p2_cuotas[installments_group] = "1")
+			RETURN DIVIDE(diez, una)
+		formatString: 0.0"x"
+		displayFolder: 2 Medios de pago
+		lineageTag: dc81026a-6841-4c2c-aa22-886bf4e62cdf
+
+	measure 'Transacciones hora-día' = SUM(p3_hora_dia[transactions])
+		formatString: #,0
+		displayFolder: 3 Horas y días
+		lineageTag: bf746081-f5af-47c1-8732-3562222ed0ac
+
+	measure 'TPV hora-día' = SUM(p3_hora_dia[tpv])
+		formatString: #,0
+		displayFolder: 3 Horas y días
+		lineageTag: 58d433e6-852f-49ee-a847-0d9fc68d117e
+
+	measure '% transacciones hora-día' =
+			-- Parte del total que respeta el filtro de medio de pago
+			DIVIDE(
+			    [Transacciones hora-día],
+			    CALCULATE([Transacciones hora-día], REMOVEFILTERS(dim_dia), REMOVEFILTERS(p3_hora_dia[iso_dow], p3_hora_dia[day_name], p3_hora_dia[hour], p3_hora_dia[day_part], p3_hora_dia[day_part_order]))
+			)
+		formatString: 0.0%
+		displayFolder: 3 Horas y días
+		lineageTag: e5f68018-4ae7-48f2-82da-f1597d1b4d0c
+
+	measure '% lunes a miércoles' = DIVIDE(CALCULATE([Transacciones hora-día], REMOVEFILTERS(dim_dia), dim_dia[iso_dow] <= 3), CALCULATE([Transacciones hora-día], REMOVEFILTERS(dim_dia)))
+		formatString: 0.0%
+		displayFolder: 3 Horas y días
+		lineageTag: 813a7e5a-6da5-4fd6-909d-54a3aabcca3e
+
+	measure '% tarde y noche' = DIVIDE(CALCULATE([Transacciones hora-día], p3_hora_dia[day_part] IN {"Tarde", "Noche"}), CALCULATE([Transacciones hora-día], REMOVEFILTERS(p3_hora_dia[day_part])))
+		formatString: 0.0%
+		displayFolder: 3 Horas y días
+		lineageTag: 64d080dc-56f1-44f2-949c-c7d76f662f5f
+
+	measure 'Hora pico' =
+			VAR horas = ADDCOLUMNS(VALUES(p3_hora_dia[hour]), "@n", [Transacciones hora-día])
+			RETURN MAXX(TOPN(1, horas, [@n], DESC), p3_hora_dia[hour])
+		formatString: 0" h"
+		displayFolder: 3 Horas y días
+		lineageTag: 16c621e5-a5bb-40e1-8e2b-a64b8e7d85c9
+
+	measure 'Comercios con ventas' = COUNTROWS(p4_comercios)
+		formatString: #,0
+		displayFolder: 4 Comercios
+		lineageTag: dd41263e-cd12-493c-95f1-30e6cd692cf5
+
+	measure 'TPV comercios' = SUM(p4_comercios[tpv])
+		formatString: #,0
+		displayFolder: 4 Comercios
+		lineageTag: 54df059a-e2e2-4161-9ef4-12accf4ab103
+
+	measure '% TPV comercios' = DIVIDE([TPV comercios], CALCULATE([TPV comercios], REMOVEFILTERS(p4_comercios), REMOVEFILTERS(p4_estados)))
+		formatString: 0.00%
+		displayFolder: 4 Comercios
+		lineageTag: ffde5473-e5cd-4e13-a37b-6168420f4a60
+
+	measure '% TPV top 10 comercios' = MAX(p4_resumen_concentracion[top10_sellers_tpv_pct])
+		formatString: 0.0%
+		displayFolder: 4 Comercios
+		lineageTag: dad518a2-90b1-48d7-9a02-440190b07262
+
+	measure '% TPV 10% superior' = MAX(p4_resumen_concentracion[top10pct_sellers_tpv_pct])
+		formatString: 0.0%
+		displayFolder: 4 Comercios
+		lineageTag: 7a897ffd-049a-47ab-8763-7c715e28ce2d
+
+	measure '% TPV 20% superior' = MAX(p4_resumen_concentracion[top20pct_sellers_tpv_pct])
+		formatString: 0.0%
+		displayFolder: 4 Comercios
+		lineageTag: 2ea6ff14-0a19-4e30-bb40-6a869732b713
+
+	measure 'Comercios para 50% del TPV' = MAX(p4_resumen_concentracion[sellers_for_50pct_tpv])
+		formatString: #,0
+		displayFolder: 4 Comercios
+		lineageTag: 04263b82-b795-47a2-8353-3caa5dfff5e4
+
+	measure 'Comercios para 80% del TPV' = MAX(p4_resumen_concentracion[sellers_for_80pct_tpv])
+		formatString: #,0
+		displayFolder: 4 Comercios
+		lineageTag: 8b71a0bc-ee9d-4cc8-a133-89d755cbe352
+
+	measure HHI = MAX(p4_resumen_concentracion[hhi])
+		formatString: #,0
+		displayFolder: 4 Comercios
+		lineageTag: d6944671-6598-4d47-9cfc-a35d42d55f1b
+
+	measure 'TPV por estado del comercio' = SUM(p4_estados[seller_tpv])
+		formatString: #,0
+		displayFolder: 4 Comercios
+		lineageTag: 9f83b52a-fef7-4b46-a4ca-4f56426c1aa3
+
+	measure '% TPV por estado del comercio' = DIVIDE([TPV por estado del comercio], CALCULATE([TPV por estado del comercio], REMOVEFILTERS(p4_estados)))
+		formatString: 0.0%
+		displayFolder: 4 Comercios
+		lineageTag: 938ac895-9617-4c56-9a68-3a398d7f9727
+
+	measure 'TPV por estado del comprador' = SUM(p4_estados[customer_tpv])
+		formatString: #,0
+		displayFolder: 4 Comercios
+		lineageTag: e321888a-815f-484e-9ef9-1a577390d081
+
+	measure '% TPV por estado del comprador' = DIVIDE([TPV por estado del comprador], CALCULATE([TPV por estado del comprador], REMOVEFILTERS(p4_estados)))
+		formatString: 0.0%
+		displayFolder: 4 Comercios
+		lineageTag: 51de9dae-77c7-4da3-afc2-7104570e2561
+
+	measure 'Pagos atípicos' = SUM(p5_umbrales_monto[outliers])
+		formatString: #,0
+		displayFolder: 5 Anomalías
+		lineageTag: ff6fb3a0-522a-4225-81d3-b54c892efbf1
+
+	measure '% pagos atípicos' = DIVIDE([Pagos atípicos], SUM(p5_umbrales_monto[payments]))
+		formatString: 0.0%
+		displayFolder: 5 Anomalías
+		lineageTag: 96860899-f6d8-4048-bfaf-050f855537ba
+
+	measure 'Monto atípico' = SUM(p5_umbrales_monto[outliers_amount])
+		formatString: #,0
+		displayFolder: 5 Anomalías
+		lineageTag: fc9797f9-8d3c-47d1-aa26-4f83db8ea2f5
+
+	measure 'Mayor pago atípico' = MAX(p5_montos_atipicos[payment_value])
+		formatString: #,0.00
+		displayFolder: 5 Anomalías
+		lineageTag: 539502de-88ca-49ef-9a19-1360370955ec
+
+	measure 'Comercios en alerta' = CALCULATE(COUNTROWS(p5_cancelacion_comercios), p5_cancelacion_comercios[is_alert] = TRUE())
+		formatString: #,0
+		displayFolder: 5 Anomalías
+		lineageTag: e4037164-e429-43d5-a148-19d40cf8b011
+
+	measure 'Tasa base de cancelación' = MAX(p5_cancelacion_comercios[base_rate_pct])
+		formatString: 0.00%
+		displayFolder: 5 Anomalías
+		lineageTag: 077893f3-166d-46e0-82cb-4288e94f902c
+
+	measure 'Días con pico' = CALCULATE(COUNTROWS(p5_picos_diarios), p5_picos_diarios[spike] = "alto")
+		formatString: #,0
+		displayFolder: 5 Anomalías
+		lineageTag: ecdf109b-a4e7-4fc3-9076-4b8de5246e93
+
+	measure 'Días con caída' = CALCULATE(COUNTROWS(p5_picos_diarios), p5_picos_diarios[spike] = "bajo")
+		formatString: #,0
+		displayFolder: 5 Anomalías
+		lineageTag: 53f6c5bc-9627-46dc-b98d-0a6beb6b0a69
+
+	measure 'Transacciones diarias' = SUM(p5_picos_diarios[transactions])
+		formatString: #,0
+		displayFolder: 5 Anomalías
+		lineageTag: f090485b-f54b-480c-a5fa-3528a79609be
+
+	measure 'Promedio 28 días previos' = SUM(p5_picos_diarios[avg_prev_28d])
+		formatString: #,0
+		displayFolder: 5 Anomalías
+		lineageTag: 80eea6c2-6979-41ec-b150-d4ba1952b794
+
+	column Columna
+		dataType: string
+		isHidden
+		lineageTag: fec9202d-c98d-4a38-a7dc-a7939cbd8d46
+		summarizeBy: none
+		sourceColumn: Columna
+
+	partition _Medidas = m
+		mode: import
+		source = #table(type table [Columna = text], {})
+

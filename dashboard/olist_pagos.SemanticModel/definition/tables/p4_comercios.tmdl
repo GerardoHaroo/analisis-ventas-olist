@@ -1,0 +1,85 @@
+table p4_comercios
+	lineageTag: 654661f4-71cf-40b9-9284-f568c3412955
+
+	column tpv_rank
+		dataType: int64
+		formatString: #,0
+		lineageTag: 451db03d-5d81-425f-85e2-5599afc9ffee
+		summarizeBy: none
+		sourceColumn: tpv_rank
+
+	column seller_id
+		dataType: string
+		lineageTag: 1b7455da-4d45-4063-97a2-4f76dbfd4003
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column state
+		dataType: string
+		lineageTag: 0b7e0f41-ab74-481f-9aaa-ef5f20f73e13
+		summarizeBy: none
+		sourceColumn: state
+
+	column city
+		dataType: string
+		lineageTag: d78ecde3-7631-4eca-bc85-50afd76cfa6b
+		summarizeBy: none
+		sourceColumn: city
+
+	column orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8576d3c6-077e-4c26-8eba-3348964aa132
+		summarizeBy: sum
+		sourceColumn: orders
+
+	column items
+		dataType: int64
+		formatString: #,0
+		lineageTag: f172e19a-9c2f-4207-b0f9-5536ff33d133
+		summarizeBy: sum
+		sourceColumn: items
+
+	column tpv
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 47e43b86-757e-4c58-a406-83854082c8bc
+		summarizeBy: sum
+		sourceColumn: tpv
+
+	column avg_ticket_order
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: f2a69d38-9b8f-4171-9b06-ca6c0a61a1f8
+		summarizeBy: sum
+		sourceColumn: avg_ticket_order
+
+	column tpv_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: b6391baa-37ef-451a-953b-9fb79b24dffb
+		summarizeBy: none
+		sourceColumn: tpv_pct
+
+	column cum_tpv_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: d501c5af-8b42-4b2a-aad5-faf09e9b411c
+		summarizeBy: none
+		sourceColumn: cum_tpv_pct
+
+	column seller_percentile
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 2522acb5-da37-49cc-90fb-b23356a82198
+		summarizeBy: none
+		sourceColumn: seller_percentile
+
+	partition p4_comercios = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p4_comercios.csv", {{"tpv_rank", Int64.Type}, {"seller_id", type text}, {"state", type text}, {"city", type text}, {"orders", Int64.Type}, {"items", Int64.Type}, {"tpv", Currency.Type}, {"avg_ticket_order", Currency.Type}, {"tpv_pct", type number}, {"cum_tpv_pct", type number}, {"seller_percentile", type number}})
+				in
+				    Origen
+

@@ -1,0 +1,31 @@
+model Model
+	culture: es-MX
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-MX
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+annotation PBI_QueryOrder = ["_Medidas","dim_mes","dim_medio_pago","dim_dia","p1_tpv_mensual","p2_medios_pago","p2_cuotas","p2_medios_pago_mensual","p3_hora_dia","p4_comercios","p4_estados","p4_resumen_concentracion","p5_umbrales_monto","p5_montos_atipicos","p5_cancelacion_comercios","p5_picos_diarios","RutaResultados","CargarCsv"]
+
+ref table _Medidas
+ref table dim_mes
+ref table dim_medio_pago
+ref table dim_dia
+ref table p1_tpv_mensual
+ref table p2_medios_pago
+ref table p2_cuotas
+ref table p2_medios_pago_mensual
+ref table p3_hora_dia
+ref table p4_comercios
+ref table p4_estados
+ref table p4_resumen_concentracion
+ref table p5_umbrales_monto
+ref table p5_montos_atipicos
+ref table p5_cancelacion_comercios
+ref table p5_picos_diarios
+

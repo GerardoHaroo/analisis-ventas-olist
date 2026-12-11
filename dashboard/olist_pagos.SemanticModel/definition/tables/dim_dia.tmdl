@@ -1,0 +1,33 @@
+table dim_dia
+	lineageTag: 727caf6e-f927-4987-8ec8-74986730cd3b
+
+	column iso_dow
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5fa7218d-0017-4805-b270-a87551869291
+		summarizeBy: none
+		sourceColumn: iso_dow
+
+	column Día
+		dataType: string
+		lineageTag: 494cf200-6cd0-412e-a24c-4425234ec6ce
+		summarizeBy: none
+		sourceColumn: Día
+		sortByColumn: iso_dow
+
+	column 'Día corto'
+		dataType: string
+		lineageTag: 9fbdb1fc-e458-4e40-9d42-7aeaac4affcf
+		summarizeBy: none
+		sourceColumn: Día corto
+		sortByColumn: iso_dow
+
+	partition dim_dia = m
+		mode: import
+		source =
+				#table(type table [iso_dow = Int64.Type, #"Día" = text, #"Día corto" = text], {
+				    {1, "Lunes", "Lun"}, {2, "Martes", "Mar"}, {3, "Miércoles", "Mié"}, {4, "Jueves", "Jue"},
+				    {5, "Viernes", "Vie"}, {6, "Sábado", "Sáb"}, {7, "Domingo", "Dom"}
+				})
+

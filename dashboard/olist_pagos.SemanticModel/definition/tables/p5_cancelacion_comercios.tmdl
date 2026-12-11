@@ -1,0 +1,64 @@
+table p5_cancelacion_comercios
+	lineageTag: f3dbdcdd-a9ce-4055-9ddc-2ca0cbf93ee1
+
+	column seller_id
+		dataType: string
+		lineageTag: 62561624-2e82-4ea4-b2f0-7d86e425d9c4
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column state
+		dataType: string
+		lineageTag: cd9aeffd-1aff-445d-bb42-df1ee1021b34
+		summarizeBy: none
+		sourceColumn: state
+
+	column orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: e62af72d-2860-43a2-80ab-cf3992e57821
+		summarizeBy: sum
+		sourceColumn: orders
+
+	column failed_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: aef8bf0c-a529-442b-b8d0-e630026bbe70
+		summarizeBy: sum
+		sourceColumn: failed_orders
+
+	column failed_rate_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: cfa6e490-0b67-4118-981b-73bba040a70a
+		summarizeBy: none
+		sourceColumn: failed_rate_pct
+
+	column base_rate_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 21e26364-ed5b-42a8-8b6f-2f1935874e41
+		summarizeBy: none
+		sourceColumn: base_rate_pct
+
+	column z_score
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 82bd484f-7bcb-4713-ab36-e3ee588ba9e7
+		summarizeBy: sum
+		sourceColumn: z_score
+
+	column is_alert
+		dataType: boolean
+		lineageTag: 8d98ce53-5dd5-4aa7-a775-ae64042c2796
+		summarizeBy: none
+		sourceColumn: is_alert
+
+	partition p5_cancelacion_comercios = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p5_cancelacion_comercios.csv", {{"seller_id", type text}, {"state", type text}, {"orders", Int64.Type}, {"failed_orders", Int64.Type}, {"failed_rate_pct", type number}, {"base_rate_pct", type number}, {"z_score", type number}})
+				in
+				    Origen
+

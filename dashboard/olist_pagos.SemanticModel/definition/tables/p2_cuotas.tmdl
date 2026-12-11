@@ -1,0 +1,67 @@
+table p2_cuotas
+	lineageTag: 54e9c69d-d9f9-41ee-b275-8616374c94ee
+
+	column group_order
+		dataType: int64
+		formatString: #,0
+		lineageTag: 10925354-a36e-4ddd-88f5-f0a6de9f8fb4
+		summarizeBy: none
+		sourceColumn: group_order
+
+	column installments_group
+		dataType: string
+		lineageTag: b03cd6ed-7c5c-4e0c-ad6a-9cef6b15bf79
+		summarizeBy: none
+		sourceColumn: installments_group
+		sortByColumn: group_order
+
+	column transactions
+		dataType: int64
+		formatString: #,0
+		lineageTag: efb5499d-0288-48b1-a3c3-b08021fd69c7
+		summarizeBy: sum
+		sourceColumn: transactions
+
+	column transactions_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: a34f214f-ba98-4aa0-90cc-fd7f3367e7cc
+		summarizeBy: none
+		sourceColumn: transactions_pct
+
+	column tpv
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: c9ef04fe-6dff-43de-9a30-13e857522197
+		summarizeBy: sum
+		sourceColumn: tpv
+
+	column tpv_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 078e7844-ff45-45e8-a08d-5c4c96d71cfd
+		summarizeBy: none
+		sourceColumn: tpv_pct
+
+	column avg_ticket
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: ff18571b-80d2-45b1-81ad-5e4032667bae
+		summarizeBy: sum
+		sourceColumn: avg_ticket
+
+	column median_ticket
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: c6a30e25-6b93-49de-8138-1c49d2b652e1
+		summarizeBy: sum
+		sourceColumn: median_ticket
+
+	partition p2_cuotas = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p2_cuotas.csv", {{"group_order", Int64.Type}, {"installments_group", type text}, {"transactions", Int64.Type}, {"transactions_pct", type number}, {"tpv", Currency.Type}, {"tpv_pct", type number}, {"avg_ticket", Currency.Type}, {"median_ticket", Currency.Type}})
+				in
+				    Origen
+

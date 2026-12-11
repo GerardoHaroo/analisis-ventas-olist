@@ -1,0 +1,81 @@
+table p1_tpv_mensual
+	lineageTag: 23bad37c-b296-4d82-800b-f4fb380b0e59
+
+	column year_month
+		dataType: string
+		lineageTag: b937d7ca-605e-45c0-b0d1-c105d6794758
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column in_regular_window
+		dataType: boolean
+		lineageTag: aa83707b-07bc-423b-8b3f-0faf9ca29407
+		summarizeBy: none
+		sourceColumn: in_regular_window
+
+	column orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: aed29e28-baa3-4981-ab84-5d7420c5347e
+		summarizeBy: sum
+		sourceColumn: orders
+
+	column valid_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: efd6aae2-fcd9-421b-a08f-8563383c915b
+		summarizeBy: sum
+		sourceColumn: valid_orders
+
+	column transactions
+		dataType: int64
+		formatString: #,0
+		lineageTag: 17b040cc-c1fd-4132-8f37-00884fe8a49d
+		summarizeBy: sum
+		sourceColumn: transactions
+
+	column tpv
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 7d622ab4-8ca0-45e7-8efc-bd061af579fb
+		summarizeBy: sum
+		sourceColumn: tpv
+
+	column avg_ticket_order
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: c619b6d3-fa0e-4678-a91c-4e164da45790
+		summarizeBy: sum
+		sourceColumn: avg_ticket_order
+
+	column avg_ticket_transaction
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: e18e96d3-3099-49ec-a8d1-60c627d37a37
+		summarizeBy: sum
+		sourceColumn: avg_ticket_transaction
+
+	column failed_rate_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 0aad4ea8-c886-4617-8803-0d4af5adedb3
+		summarizeBy: none
+		sourceColumn: failed_rate_pct
+
+	column tpv_mom_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 153ba590-0f6b-4aa0-86d3-c32611d1d50e
+		summarizeBy: none
+		sourceColumn: tpv_mom_pct
+
+	partition p1_tpv_mensual = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p1_tpv_mensual.csv", {{"year_month", type text}, {"orders", Int64.Type}, {"valid_orders", Int64.Type}, {"transactions", Int64.Type}, {"tpv", Currency.Type}, {"avg_ticket_order", Currency.Type}, {"avg_ticket_transaction", Currency.Type}, {"failed_rate_pct", type number}, {"tpv_mom_pct", type number}})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

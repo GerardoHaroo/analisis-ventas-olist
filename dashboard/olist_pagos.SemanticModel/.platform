@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "olist_pagos"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "70edfffd-3061-438e-98f6-84c9030b3544"
+  }
+}

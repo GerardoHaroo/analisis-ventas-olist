@@ -1,0 +1,67 @@
+table p3_hora_dia
+	lineageTag: f8190635-7ee0-4913-8769-87acb5155bbd
+
+	column iso_dow
+		dataType: int64
+		formatString: #,0
+		lineageTag: 87055ce1-f129-4495-abab-8102a55995fa
+		summarizeBy: none
+		sourceColumn: iso_dow
+
+	column day_name
+		dataType: string
+		lineageTag: 343d014a-de4d-49f5-b016-0943d3562c80
+		summarizeBy: none
+		sourceColumn: day_name
+
+	column hour
+		dataType: int64
+		formatString: #,0
+		lineageTag: 39f55382-d5a1-4b6b-b84e-c0425d6042bb
+		summarizeBy: none
+		sourceColumn: hour
+
+	column day_part
+		dataType: string
+		lineageTag: 04b3feae-a423-4126-9560-eb7e1d6106e8
+		summarizeBy: none
+		sourceColumn: day_part
+		sortByColumn: day_part_order
+
+	column payment_type
+		dataType: string
+		lineageTag: c8d2b07f-9089-48c0-8c78-6078680191b3
+		summarizeBy: none
+		sourceColumn: payment_type
+
+	column transactions
+		dataType: int64
+		formatString: #,0
+		lineageTag: 92650300-4d80-46b2-91b9-749ff074916b
+		summarizeBy: sum
+		sourceColumn: transactions
+
+	column tpv
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 3459c71b-1a50-415f-b5d1-99fdd5936877
+		summarizeBy: sum
+		sourceColumn: tpv
+
+	column day_part_order
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 409cbaad-323b-4fc6-8173-e4cdae40d0ea
+		summarizeBy: none
+		sourceColumn: day_part_order
+
+	partition p3_hora_dia = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p3_hora_dia.csv", {{"iso_dow", Int64.Type}, {"day_name", type text}, {"hour", Int64.Type}, {"day_part", type text}, {"payment_type", type text}, {"transactions", Int64.Type}, {"tpv", Currency.Type}}),
+				    Franja = Table.AddColumn(Origen, "day_part_order", each if [day_part] = "Madrugada" then 1 else if [day_part] = "Mañana" then 2 else if [day_part] = "Tarde" then 3 else 4, Int64.Type)
+				in
+				    Franja
+

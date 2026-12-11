@@ -1,0 +1,57 @@
+table p2_medios_pago_mensual
+	lineageTag: 5a3edfe4-abe8-4543-9bd0-b16a710254b4
+
+	column year_month
+		dataType: string
+		lineageTag: 7e4e5dcc-e64e-4d2d-8f8c-4b8df81de951
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column in_regular_window
+		dataType: boolean
+		lineageTag: b7825350-79b1-4d81-9258-fe7a0c3c74e5
+		summarizeBy: none
+		sourceColumn: in_regular_window
+
+	column payment_type
+		dataType: string
+		lineageTag: 3ae38c2c-be65-4463-900c-e24a695e5e99
+		summarizeBy: none
+		sourceColumn: payment_type
+
+	column transactions
+		dataType: int64
+		formatString: #,0
+		lineageTag: f52c4256-bcfc-4b44-96c0-a0d8f253c376
+		summarizeBy: sum
+		sourceColumn: transactions
+
+	column tpv
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 2a9a1efa-f8de-45ac-8000-7e3067dd671c
+		summarizeBy: sum
+		sourceColumn: tpv
+
+	column tpv_share_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: e2f75711-13fc-40d4-a8df-671a0f16621b
+		summarizeBy: none
+		sourceColumn: tpv_share_pct
+
+	column avg_ticket
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: bfe2f7aa-4b9e-479e-9c30-bedde9fd5451
+		summarizeBy: sum
+		sourceColumn: avg_ticket
+
+	partition p2_medios_pago_mensual = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p2_medios_pago_mensual.csv", {{"year_month", type text}, {"payment_type", type text}, {"transactions", Int64.Type}, {"tpv", Currency.Type}, {"tpv_share_pct", type number}, {"avg_ticket", Currency.Type}})
+				in
+				    Origen
+

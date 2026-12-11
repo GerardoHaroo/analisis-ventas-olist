@@ -1,0 +1,224 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p5_umbrales",
+  "position": {
+    "x": 24,
+    "y": 188,
+    "z": 6000,
+    "width": 600,
+    "height": 250,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_medio_pago"
+                    }
+                  },
+                  "Property": "Medio de pago"
+                }
+              },
+              "queryRef": "dim_medio_pago.Medio de pago",
+              "nativeQueryRef": "Medio de pago"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "p5_umbrales_monto"
+                    }
+                  },
+                  "Property": "threshold"
+                }
+              },
+              "queryRef": "p5_umbrales_monto.threshold",
+              "nativeQueryRef": "Umbral (BRL)",
+              "displayName": "Umbral (BRL)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "p5_umbrales_monto"
+                    }
+                  },
+                  "Property": "outliers"
+                }
+              },
+              "queryRef": "p5_umbrales_monto.outliers",
+              "nativeQueryRef": "Pagos atípicos",
+              "displayName": "Pagos atípicos"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "p5_umbrales_monto"
+                    }
+                  },
+                  "Property": "outliers_failed_pct"
+                }
+              },
+              "queryRef": "p5_umbrales_monto.outliers_failed_pct",
+              "nativeQueryRef": "Fallan (atípicos)",
+              "displayName": "Fallan (atípicos)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "p5_umbrales_monto"
+                    }
+                  },
+                  "Property": "others_failed_pct"
+                }
+              },
+              "queryRef": "p5_umbrales_monto.others_failed_pct",
+              "nativeQueryRef": "Fallan (resto)",
+              "displayName": "Fallan (resto)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_medio_pago"
+                  }
+                },
+                "Property": "Medio de pago"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Montos atípicos por medio de pago'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'En voucher, los atípicos fallan 14.1 % vs 2.5 %'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "actionButtonSection": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

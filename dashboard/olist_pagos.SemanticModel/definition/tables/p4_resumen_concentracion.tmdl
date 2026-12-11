@@ -1,0 +1,74 @@
+table p4_resumen_concentracion
+	lineageTag: ff09ca77-5b73-4e99-854b-a8341cf7496c
+
+	column sellers
+		dataType: int64
+		formatString: #,0
+		lineageTag: 871761c2-5bc6-4581-b96d-5b313360c551
+		summarizeBy: sum
+		sourceColumn: sellers
+
+	column tpv
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 10880958-e6a7-448b-b896-269d7c1310d8
+		summarizeBy: sum
+		sourceColumn: tpv
+
+	column top10_sellers_tpv_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: bd09fa97-7620-48e1-9f37-6a9e7d2c9c5d
+		summarizeBy: none
+		sourceColumn: top10_sellers_tpv_pct
+
+	column top1pct_sellers_tpv_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: dcdd30b2-30c0-442a-a994-6ece831fc737
+		summarizeBy: none
+		sourceColumn: top1pct_sellers_tpv_pct
+
+	column top10pct_sellers_tpv_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: a6ad0c08-0c22-4957-aac8-acb2f9fd39a1
+		summarizeBy: none
+		sourceColumn: top10pct_sellers_tpv_pct
+
+	column top20pct_sellers_tpv_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: bef7e913-9573-47e1-9168-e34e6e3b312e
+		summarizeBy: none
+		sourceColumn: top20pct_sellers_tpv_pct
+
+	column sellers_for_50pct_tpv
+		dataType: int64
+		formatString: #,0
+		lineageTag: 41f6a414-2db7-43d5-be09-1ce0b56d29ca
+		summarizeBy: sum
+		sourceColumn: sellers_for_50pct_tpv
+
+	column sellers_for_80pct_tpv
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9d3e8977-f2c5-4012-818f-371dc5cc7139
+		summarizeBy: sum
+		sourceColumn: sellers_for_80pct_tpv
+
+	column hhi
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2b0cb808-efec-4f78-863a-fced39d9f1cd
+		summarizeBy: none
+		sourceColumn: hhi
+
+	partition p4_resumen_concentracion = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p4_resumen_concentracion.csv", {{"sellers", Int64.Type}, {"tpv", Currency.Type}, {"top10_sellers_tpv_pct", type number}, {"top1pct_sellers_tpv_pct", type number}, {"top10pct_sellers_tpv_pct", type number}, {"top20pct_sellers_tpv_pct", type number}, {"sellers_for_50pct_tpv", Int64.Type}, {"sellers_for_80pct_tpv", Int64.Type}, {"hhi", Int64.Type}})
+				in
+				    Origen
+

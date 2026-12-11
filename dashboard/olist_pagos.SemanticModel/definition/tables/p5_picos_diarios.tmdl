@@ -1,0 +1,60 @@
+table p5_picos_diarios
+	lineageTag: 3a350858-2d7c-4912-9e0d-1b3dd3ab6d9a
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 9816c39f-c7c7-4b8f-81b4-cd36e56c7bfc
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column day_name
+		dataType: string
+		lineageTag: a8111f59-0131-4159-8a34-a44267c98ad0
+		summarizeBy: none
+		sourceColumn: day_name
+
+	column transactions
+		dataType: int64
+		formatString: #,0
+		lineageTag: e9862a93-5093-41c9-86fd-aa37ae4d404a
+		summarizeBy: sum
+		sourceColumn: transactions
+
+	column tpv
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 0705009e-e00c-4849-a6e6-2f7220a3eb8e
+		summarizeBy: sum
+		sourceColumn: tpv
+
+	column avg_prev_28d
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a26054dd-1cc2-4b77-9515-45edde10c0ed
+		summarizeBy: sum
+		sourceColumn: avg_prev_28d
+
+	column z_score
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0f3aadd7-789a-4530-828e-65d72efe085f
+		summarizeBy: sum
+		sourceColumn: z_score
+
+	column spike
+		dataType: string
+		lineageTag: aab7dc44-7407-45f1-b918-873190c8a6e5
+		summarizeBy: none
+		sourceColumn: spike
+
+	partition p5_picos_diarios = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p5_picos_diarios.csv", {{"date", type date}, {"day_name", type text}, {"transactions", Int64.Type}, {"tpv", Currency.Type}, {"avg_prev_28d", type number}, {"z_score", type number}, {"spike", type text}})
+				in
+				    Origen
+

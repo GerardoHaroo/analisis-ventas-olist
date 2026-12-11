@@ -1,0 +1,59 @@
+table p4_estados
+	lineageTag: ca80f45d-fd93-4716-8c90-54ac38cfe50e
+
+	column state
+		dataType: string
+		lineageTag: 2f3f02e1-207f-4d6e-9fe6-dee0b4930f16
+		summarizeBy: none
+		sourceColumn: state
+
+	column sellers
+		dataType: int64
+		formatString: #,0
+		lineageTag: 28c58540-460f-498f-b60b-5712236e270e
+		summarizeBy: sum
+		sourceColumn: sellers
+
+	column seller_tpv
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: d0c97e6d-80ea-49c0-9cc3-643e0f21e7fc
+		summarizeBy: sum
+		sourceColumn: seller_tpv
+
+	column seller_tpv_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 81898f04-25c2-4fe7-a040-79886ee5d730
+		summarizeBy: none
+		sourceColumn: seller_tpv_pct
+
+	column customers
+		dataType: int64
+		formatString: #,0
+		lineageTag: f8ee96d1-19c7-4e2e-999f-a28488e1836a
+		summarizeBy: sum
+		sourceColumn: customers
+
+	column customer_tpv
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: af976062-97a7-4f5a-8462-3d1d761f7894
+		summarizeBy: sum
+		sourceColumn: customer_tpv
+
+	column customer_tpv_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 092f1830-c46c-4430-871f-6d509a14a7db
+		summarizeBy: none
+		sourceColumn: customer_tpv_pct
+
+	partition p4_estados = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p4_estados.csv", {{"state", type text}, {"sellers", Int64.Type}, {"seller_tpv", Currency.Type}, {"seller_tpv_pct", type number}, {"customers", Int64.Type}, {"customer_tpv", Currency.Type}, {"customer_tpv_pct", type number}})
+				in
+				    Origen
+

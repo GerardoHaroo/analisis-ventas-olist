@@ -1,0 +1,40 @@
+relationship p1_tpv_mensual_year_month__dim_mes
+	fromColumn: p1_tpv_mensual.year_month
+	toColumn: dim_mes.year_month
+
+relationship p2_medios_pago_mensual_year_month__dim_mes
+	fromColumn: p2_medios_pago_mensual.year_month
+	toColumn: dim_mes.year_month
+
+relationship p2_medios_pago_payment_type__dim_medio_pago
+	fromColumn: p2_medios_pago.payment_type
+	toColumn: dim_medio_pago.payment_type
+
+relationship p2_medios_pago_mensual_payment_type__dim_medio_pago
+	fromColumn: p2_medios_pago_mensual.payment_type
+	toColumn: dim_medio_pago.payment_type
+
+relationship p3_hora_dia_payment_type__dim_medio_pago
+	fromColumn: p3_hora_dia.payment_type
+	toColumn: dim_medio_pago.payment_type
+
+relationship p5_umbrales_monto_payment_type__dim_medio_pago
+	fromColumn: p5_umbrales_monto.payment_type
+	toColumn: dim_medio_pago.payment_type
+
+relationship p5_montos_atipicos_payment_type__dim_medio_pago
+	fromColumn: p5_montos_atipicos.payment_type
+	toColumn: dim_medio_pago.payment_type
+
+relationship p3_hora_dia_iso_dow__dim_dia
+	fromColumn: p3_hora_dia.iso_dow
+	toColumn: dim_dia.iso_dow
+
+relationship p4_comercios_state__p4_estados
+	fromColumn: p4_comercios.state
+	toColumn: p4_estados.state
+
+relationship p5_cancelacion_comercios_state__p4_estados
+	fromColumn: p5_cancelacion_comercios.state
+	toColumn: p4_estados.state
+

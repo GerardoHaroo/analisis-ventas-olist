@@ -1,0 +1,150 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p1_hallazgos",
+  "position": {
+    "x": 840,
+    "y": 188,
+    "z": 8000,
+    "height": 516,
+    "width": 416,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Hallazgos",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "13pt",
+                      "color": "#1F2F3F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Ene-ago 2018 frente a 2017: TPV +140 % y transacciones +132 %. El crecimiento viene del volumen; el ticket solo pasa de 149 a 155 BRL.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2F3F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• El mes más alto es noviembre de 2017 (1.17 M BRL, +53 % sobre octubre), por el viernes negro.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2F3F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Desde marzo de 2018 el TPV se estabiliza entre 0.98 y 1.16 M BRL al mes.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2F3F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Solo el 1.24 % de los pedidos falla (cancelado o no disponible).",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2F3F"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "actionButtonSection": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

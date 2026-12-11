@@ -1,0 +1,92 @@
+table p5_montos_atipicos
+	lineageTag: b29b2784-d699-485e-9713-36d18cad4abe
+
+	column order_id
+		dataType: string
+		lineageTag: 1fce0b79-1bd7-4c9d-b27e-97e182ee6b39
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column purchased_at
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: dffdd9d0-1c15-4c08-9d32-106fbb3c7e61
+		summarizeBy: none
+		sourceColumn: purchased_at
+
+		annotation UnderlyingDateTimeDataType = DateTime
+
+	column status
+		dataType: string
+		lineageTag: 61f97c5e-784d-4123-abbf-7a0f62960259
+		summarizeBy: none
+		sourceColumn: status
+
+	column is_failed
+		dataType: boolean
+		lineageTag: 38c587e3-0ce2-4b65-bcd4-04b70ef9e6a4
+		summarizeBy: none
+		sourceColumn: is_failed
+
+	column payment_type
+		dataType: string
+		lineageTag: 4cf9b593-2dbc-439c-9460-cb16371cc5a9
+		summarizeBy: none
+		sourceColumn: payment_type
+
+	column payment_seq
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0b8b7f65-4a9e-4dcd-9b7e-61e799fa2ab6
+		summarizeBy: none
+		sourceColumn: payment_seq
+
+	column installments
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4bf8fcac-d66c-4983-953d-df7bc6eccfa2
+		summarizeBy: none
+		sourceColumn: installments
+
+	column payment_value
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 6186c301-b4c6-4784-b783-f7e2e9b7a5b8
+		summarizeBy: sum
+		sourceColumn: payment_value
+
+	column threshold
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 0ced4e51-568b-49af-8ed9-e59087faa52c
+		summarizeBy: sum
+		sourceColumn: threshold
+
+	column times_threshold
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f607ff5f-dd97-4555-be87-33a1861372df
+		summarizeBy: sum
+		sourceColumn: times_threshold
+
+	column customer_state
+		dataType: string
+		lineageTag: 72d9ea06-c513-42a2-b885-9fdfd7218ef4
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column items_qty
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2f615b8e-c26e-4185-b134-86b7658411a2
+		summarizeBy: sum
+		sourceColumn: items_qty
+
+	partition p5_montos_atipicos = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p5_montos_atipicos.csv", {{"order_id", type text}, {"purchased_at", type datetime}, {"status", type text}, {"payment_type", type text}, {"payment_seq", Int64.Type}, {"installments", Int64.Type}, {"payment_value", Currency.Type}, {"threshold", Currency.Type}, {"times_threshold", type number}, {"customer_state", type text}, {"items_qty", Int64.Type}})
+				in
+				    Origen
+
