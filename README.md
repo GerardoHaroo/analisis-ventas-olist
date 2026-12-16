@@ -1,5 +1,9 @@
 # Análisis de pagos de un marketplace (Olist, Brasil)
 
+**Presentación de hallazgos (EN + ES):** [ver PDF](presentacion/olist_analisis_pagos.pdf) · [versión HTML](presentacion/index.html)
+
+[![Portada de la presentación](presentacion/portada.png)](presentacion/olist_analisis_pagos.pdf)
+
 Análisis de punta a punta de alrededor de 100 mil pedidos del marketplace Olist (2016-2018) con enfoque de **pagos/fintech**: cada pago es una transacción y cada vendedor, un comercio. El objetivo es responder preguntas de las áreas de Pagos, Riesgo y Gestión de Comercios y convertir las respuestas en recomendaciones.
 
 **Stack:** Docker · PostgreSQL 16 · SQL (CTE, funciones de ventana, modelo dimensional) · Python · Power BI (PBIP)
