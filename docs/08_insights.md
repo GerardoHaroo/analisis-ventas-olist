@@ -14,7 +14,7 @@ Conclusiones del análisis (`docs/06_analisis.md`) para las áreas de Pagos, Rie
 
 ### 1 · Crecimiento por volumen y meseta en 2018 (P1)
 
-**Hallazgo.** Ene-ago 2018 frente al mismo periodo de 2017: TPV +140 % y transacciones +132 %; el ticket por transacción pasa de 149.37 a 154.81 BRL. De marzo a agosto de 2018 el TPV mensual se mueve entre 0.996 y 1.156 M BRL, sin tendencia al alza.
+**Hallazgo.** Ene-ago 2018 frente al mismo periodo de 2017: TPV +140 % y transacciones +132 %; el ticket por transacción pasa de 149.37 a 154.81 BRL. De marzo a agosto de 2018 el TPV mensual se mueve entre 0.997 y 1.156 M BRL, sin tendencia al alza.
 *Fuente:* `p1_tpv_mensual` (`tpv`, `transactions`, `avg_ticket_transaction`, `tpv_mom_pct`).
 
 **Por qué importa.** Si la captación de compradores y comercios se frena, el TPV se frena con ella: el ticket casi no aporta.
@@ -32,12 +32,12 @@ Conclusiones del análisis (`docs/06_analisis.md`) para las áreas de Pagos, Rie
 
 ### 3 · Picos de hora, día y temporada (P3, P5)
 
-**Hallazgo.** Lunes a miércoles concentran el 47.9 % de las transacciones; la tarde, el 44.3 %. De 11 a 17 h ocurre el 45.1 %. La hora pico (16 h, 6.7 % del total) tiene 36 veces más transacciones que la más baja (5 h). El viernes negro (24-nov-2017) registra 1,204 transacciones y 178,450 BRL en un día (15.2 % del TPV de noviembre), 7 veces el promedio de los 28 días previos (z = 23.7); el 16 y el 23 de noviembre también salen como picos.
+**Hallazgo.** Lunes a miércoles concentran el 48.0 % de las transacciones; la tarde, el 44.3 %. De 11:00 a 17:59 ocurre el 45.1 %. La hora pico (16 h, 6.7 % del total) tiene 36 veces más transacciones que la más baja (5 h). El viernes negro (24-nov-2017) registra 1,204 transacciones y 178,450 BRL en un día (15.2 % del TPV de noviembre), 7 veces el promedio de los 28 días previos (z = 23.7); el 16 y el 23 de noviembre también salen como picos.
 *Fuente:* `p3_hora_dia` (`transactions` por `iso_dow`, `hour`, `day_part`), `p5_picos_diarios` (`transactions`, `tpv`, `z_score`, `spike`), `p1_tpv_mensual` (`tpv`).
 
 **Por qué importa.** La capacidad de procesamiento y el monitoreo de fraude deben aguantar el pico, no el promedio. Un día como el viernes negro puede superar en 7 veces la carga normal.
 
-**Recomendación (Operaciones / Riesgo).** Dimensionar la infraestructura para al menos 7 veces el volumen diario promedio en la semana del viernes negro y reforzar el monitoreo de 11 a 17 h de lunes a miércoles. Programar mantenimientos y despliegues de madrugada (menos del 5 % de las transacciones). Medir los días contra el promedio de 28 días con `z_score` para detectar picos y caídas (como el 21-jun-2017, z = −3.1).
+**Recomendación (Operaciones / Riesgo).** Dimensionar la infraestructura para al menos 7 veces el volumen diario promedio en la semana del viernes negro y reforzar el monitoreo de 11 a 18 h de lunes a miércoles. Programar mantenimientos y despliegues de madrugada (menos del 5 % de las transacciones). Medir los días contra el promedio de 28 días con `z_score` para detectar picos y caídas (como el 21-jun-2017, z = −3.1).
 
 ### 4 · Concentración de comercios y regiones (P4)
 

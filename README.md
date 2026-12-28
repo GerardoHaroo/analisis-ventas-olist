@@ -22,7 +22,7 @@ Análisis de punta a punta de alrededor de 100 mil pedidos del marketplace Olist
 
 1. **El crecimiento viene del volumen, no del ticket**, y el TPV se estanca en ~1.1 M BRL al mes desde marzo de 2018.
 2. **Las cuotas sostienen el ticket:** pasa de 95.78 BRL a 1 cuota a 411.25 BRL a 10 cuotas; los plazos de 7+ cuotas son el 32.4 % del TPV de tarjeta.
-3. **La demanda tiene picos predecibles:** de 11 a 17 h ocurre el 45.1 % de las transacciones y el viernes negro multiplica por 7 el volumen diario.
+3. **La demanda tiene picos predecibles:** de 11:00 a 17:59 ocurre el 45.1 % de las transacciones y el viernes negro multiplica por 7 el volumen diario.
 4. **El TPV es amplio pero desigual:** 134 comercios hacen la mitad del TPV, aunque ninguno pesa más del 1.6 %.
 5. **El riesgo está acotado:** los vouchers de monto atípico fallan en el 14.1 % de los casos frente al 2.5 % del resto.
 
@@ -106,6 +106,7 @@ src/          perfilado y exportación a CSV
 tests/        pruebas de conteo, calidad, modelo y análisis
 resultados/   CSV exportados
 dashboard/    proyecto de Power BI y capturas
+presentacion/ hallazgos y recomendaciones en PDF y HTML (EN + ES)
 ```
 
 ## Limitaciones
@@ -116,4 +117,4 @@ dashboard/    proyecto de Power BI y capturas
 
 ## Datos y licencia
 
-*Brazilian E-Commerce Public Dataset by Olist* (Kaggle), licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Los CSV de origen no se incluyen en el repositorio; `resultados/` solo tiene agregados.
+*Brazilian E-Commerce Public Dataset by Olist* (Kaggle), licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Los CSV de origen no se incluyen en el repositorio; `resultados/` tiene agregados y, en `p5_montos_atipicos.csv`, el detalle de los pagos atípicos con sus identificadores ya anonimizados en el dataset.

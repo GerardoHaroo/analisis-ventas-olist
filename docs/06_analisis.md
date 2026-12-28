@@ -43,7 +43,7 @@ El script crea las vistas y escribe los CSV. Las 18 pruebas comprueban que cada 
 ### P1 · Volumen y TPV
 - Ticket promedio: **153.45 BRL** por transacción y 160.26 BRL por pedido. Tasa de pedidos fallidos: 1.24 %.
 - Enero-agosto de 2018 frente al mismo periodo de 2017: TPV **+140 %** (8.59 M vs 3.58 M BRL) y transacciones +132 %. El crecimiento viene sobre todo del volumen; el ticket solo pasa de 149.37 a 154.81 BRL.
-- El mes más alto es noviembre de 2017 (1.17 M BRL, +53 % sobre octubre). Desde marzo de 2018 el TPV se estabiliza entre 0.98 y 1.16 M BRL al mes.
+- El mes más alto es noviembre de 2017 (1.17 M BRL, +53 % sobre octubre). Desde marzo de 2018 el TPV se estabiliza entre 1.00 y 1.16 M BRL al mes.
 
 ### P2 · Medios de pago y cuotas
 | Medio | Transacciones | TPV | Ticket | Cuotas promedio |
@@ -58,7 +58,7 @@ El script crea las vistas y escribe los CSV. Las 18 pruebas comprueban que cada 
 - El ticket sube con el plazo: 95.78 BRL a 1 cuota, 180.86 BRL a 4-6 y 411.25 BRL a 10 cuotas.
 
 ### P3 · Horas y días pico
-- Lunes, martes y miércoles concentran el 47.9 % de las transacciones; sábado (11.0 %) y domingo (12.0 %) son los días más bajos.
+- Lunes, martes y miércoles concentran el 48.0 % de las transacciones; sábado (11.0 %) y domingo (12.0 %) son los días más bajos.
 - Por franja: tarde 44.3 %, noche 28.6 %, mañana 22.3 % y madrugada 4.8 %. Las horas con más transacciones son 16, 11 y 14 h.
 - Por medio de pago, boleto tiene su pico a las 11 h; las tarjetas, a las 16 h; el voucher, a las 22 h.
 
